@@ -43,7 +43,7 @@ export default function SelectedServicesPage() {
 
       try {
         const response = await fetch(
-          "http://127.0.0.1:8000/api/service-preferences",
+          `${process.env.NEXT_PUBLIC_API_URL}/service-preferences`,
           {
             headers: {
               Accept: "application/json",
@@ -83,7 +83,7 @@ export default function SelectedServicesPage() {
 
     try {
       if (token) {
-        await fetch("http://127.0.0.1:8000/api/logout", {
+        await fetch(`${process.env.NEXT_PUBLIC_API_URL}/logout`, {
           method: "POST",
           headers: {
             Accept: "application/json",
