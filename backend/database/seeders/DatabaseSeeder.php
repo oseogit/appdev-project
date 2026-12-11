@@ -4,23 +4,12 @@ namespace Database\Seeders;
 
 use App\Models\Branch;
 use App\Models\Service;
-use App\Models\User;
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        User::updateOrCreate(
-            ['email' => 'manager@labadab.ph'],
-            [
-                'name' => 'Branch Manager',
-                'password' => Hash::make('manager123'),
-                'role' => 'manager',
-            ]
-        );
-
         Branch::updateOrCreate(
             ['name' => 'Labadab Muntinlupa'],
             ['address' => 'Anuva Residences, East Service Road, Brgy. Buli, Muntinlupa City']
@@ -35,7 +24,12 @@ class DatabaseSeeder extends Seeder
         foreach ($services as [$name, $unit, $price, $description]) {
             Service::updateOrCreate(
                 ['name' => $name],
-                ['unit' => $unit, 'price' => $price, 'description' => $description, 'is_active' => true]
+                [
+                    'unit' => $unit,
+                    'price' => $price,
+                    'description' => $description,
+                    'is_active' => true
+                ]
             );
         }
     }
